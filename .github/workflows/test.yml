@@ -1,0 +1,33 @@
+name: test
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-22.04
+    container: ros:humble
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: コードを取ってくる
+        uses: actions/checkout@v5
+        with:
+          path: src/curve_speed
+      - name: テストの道具を入れる
+        run: |
+          apt-get update
+          apt-get install -y python3-pytest
+      - name: ビルド
+        run: |
+          source /opt/ros/humble/setup.bash
+          colcon build --packages-select curve_speed
+      - name: テスト
+        run: |
+          source /opt/ros/humble/setup.bash
+          source install/setup.bash
+          colcon test --packages-select curve_speed --event-handlers console_direct+ --return-code-on-test-failure
+      - name: 結果をまとめて表示
+        if: always()
+        run: colcon test-result --all --verbose
