@@ -17,5 +17,10 @@ setup(
     description='Warns when a car is too fast for a curve.',
     license='BSD-3-Clause',
     tests_require=['pytest'],
-    entry_points={'console_scripts': []},
+    entry_points={
+        'console_scripts': [
+            'curve_checker = curve_speed.curve_checker:main',
+            'car_sender = curve_speed.car_sender:main',
+        ],
+    },
 )
