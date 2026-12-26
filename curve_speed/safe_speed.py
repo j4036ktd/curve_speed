@@ -7,7 +7,7 @@ GRAVITY = 9.81  # 重力加速度 [m/s^2]
 class SafeSpeedCalculator:
     """カーブの半径と路面の滑りやすさから、安全な速度を求める."""
 
-    def __init__(self, friction=0.7, caution_ratio=0.8):
+    def __init__(self, friction=0.7, caution_ratio=0.6):
         """friction: 摩擦係数, caution_ratio: 限界の何割から「注意」にするか."""
         if friction <= 0:
             raise ValueError('摩擦係数は 0 より大きくしてください')

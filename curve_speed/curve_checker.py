@@ -14,7 +14,7 @@ class CurveChecker(Node):
         super().__init__('curve_checker')
         # launch から変えられる値(パラメータ)
         friction = self.declare_parameter('friction', 0.7).value
-        caution_ratio = self.declare_parameter('caution_ratio', 0.8).value
+        caution_ratio = self.declare_parameter('caution_ratio', 0.6).value
         self.calculator = SafeSpeedCalculator(friction, caution_ratio)
 
         self.radius = None  # まだカーブの半径を受け取っていない

@@ -13,7 +13,7 @@ def generate_launch_description():
             'friction', default_value='0.7',
             description='路面の摩擦係数(乾いた道 0.7、雨の道 0.4 が目安)'),
         DeclareLaunchArgument(
-            'caution_ratio', default_value='0.8',
+            'caution_ratio', default_value='0.6',
             description='限界の速度の何割を超えたら「注意」にするか'),
         Node(
             package='curve_speed',
