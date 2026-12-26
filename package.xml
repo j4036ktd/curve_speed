@@ -4,7 +4,7 @@
   <name>curve_speed</name>
   <version>0.1.0</version>
   <description>Warns when a car is too fast for a curve.</description>
-  <maintainer email="todo@example.com">manso</maintainer>
+  <maintainer email="241579697+j4036ktd@users.noreply.github.com">j4036ktd</maintainer>
   <license>BSD-3-Clause</license>
 
   <exec_depend>rclpy</exec_depend>
